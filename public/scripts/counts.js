@@ -1,5 +1,6 @@
 const main = document.querySelector("body");
 const ahora = new Date();
+const footerDate = document.querySelector('.date');
 
 const opciones = {
     timeZone: "America/Panama",
@@ -45,3 +46,21 @@ main.addEventListener('click', cli);
 
 
 count();
+
+const menu = document.querySelector('.btn-menu');
+const nav = document.querySelector('.nav-links')
+
+menu.addEventListener('click', (e) => {
+    nav.classList.toggle('show');
+
+    navListen();
+});
+
+function navListen() {
+    nav.addEventListener('click', (e) => {
+        if(e.target.tagName == 'A') nav.classList.remove('show');
+    })
+}
+
+
+footerDate.append(ahora.getFullYear());

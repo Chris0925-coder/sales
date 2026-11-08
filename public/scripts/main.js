@@ -4,6 +4,7 @@ const showImages = document.getElementsByClassName('images-content');
 const modal = document.querySelector('.modal');
 const modalContent = document.querySelector('.modal-content');
 
+
 closeBtn.addEventListener('click', () => {
     modal.classList.toggle('show');
 })

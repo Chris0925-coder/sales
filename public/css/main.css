@@ -83,7 +83,9 @@
     }
 
     .nav-cta:hover { background: #2e4436 !important; }
-
+    .btn-menu {
+      display: none;
+    }
     /* ── HERO ── */
     .hero {
       display: grid;
@@ -597,7 +599,82 @@
       .location-inner { grid-template-columns: 1fr; gap: 2rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .gallery-grid .g-main { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/9; }
-      .nav-links { display: none; }
+      .nav-links { 
+        display: none;
+        flex-direction: column;
+        text-align: right;
+        position: fixed;
+        z-index: 6000;
+        width: 40vw;
+        height: 40vh;
+        top: 8%;
+        right: 0;
+        background-color: #fafafaea;
+        /*place-content: center;*/
+        padding: 40px 20px 0 0;
+        border-radius: 20px 0 0 20px; 
+      }
+      .btn-menu {
+        display: block;
+        position: fixed;     
+        background: url('../svg/menu.svg') center center / contain no-repeat;
+        /*background: url('/svg/menu.svg') center center / contain no-repeat;*/
+        border: none;
+        cursor: pointer;        
+        width: 32px;
+        height: 32px;
+        top: 0;
+        right: 10px;
+        /*padding: 6px 3px;*/
+        margin: 15px;
+        z-index: 6000;        
+        transition: all .05s ease-in-out;
+        /*justify-self: flex-end;*/
+        /*align-self: anchor-center;*/
+        background-color: #fafaface;
+      }
+
+      .btn-menu:hover {
+        filter: drop-shadow(1px 1px 1px #243fa8c8);
+        /*transform: scale(1.05);*/
+      }
+
+      .btn-menu:active {
+        background-color: var(--backgroundtransparent);
+        transform: scale(0.95);
+      }
+
+
+
+      .nav-links li {
+            border-bottom: 2px solid transparent;
+            margin-bottom: 20px;
+            /*padding: 30px 0;*/
+            transition: all .3s ease-in;
+            &:hover {
+              border-bottom: 2px solid #2b2b2b;
+              /*padding-bottom: 4px;  */
+              /*display: inline-block;  */
+              /*text-decoration-thickness: 2px; */
+              /*text-underline-offset: 4px; */
+            }
+          }
+      } 
+
+
+      .show {
+        display: flex;
+        opacity: 1;
+        height: 100dvh;
+        transition: all .4s ease-in;
+        z-index: 9999;
+        background: #fafafa;
+        @starting-style {
+          opacity: 0;
+          height: 0;
+          translate: 0 -80px;
+        }
+      }
     }
 
     @media (max-width: 520px) {
