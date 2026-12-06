@@ -128,8 +128,8 @@
         {
           "@type": "ImageObject",
           "@id": "https://www.apartamentodealquiler.shop/#img1",
-          "url": "https://www.apartamentodealquiler.shop/public/img/hr/alquiler_apartaestudio_economico_en_panama.jpg",
-          "contentUrl": "https://www.apartamentodealquiler.shop/public/img/hr/alquiler_apartaestudio_economico_en_panama.jpg",
+          "url": "https://www.apartamentodealquiler.shop/public/hr/alquiler_apartaestudio_economico_en_panama.jpg",
+          "contentUrl": "https://www.apartamentodealquiler.shop/public/hr/alquiler_apartaestudio_economico_en_panama.jpg",
           "caption": "Apartaestudio en alquiler en San Miguelito, Panamá",
           "creditText": "ch30",
           "creator": { "@id": "https://www.apartamentodealquiler.shop/#owner" },
@@ -140,8 +140,8 @@
         {
           "@type": "ImageObject",
           "@id": "https://www.apartamentodealquiler.shop/#img2",
-          "url": "https://www.apartamentodealquiler.shop/public/img/hr/alquiler_apartaestudio_250_mensuales.jpg",
-          "contentUrl": "https://www.apartamentodealquiler.shop/public/img/hr/alquiler_apartaestudio_250_mensuales.jpg",
+          "url": "https://www.apartamentodealquiler.shop/public/hr/alquiler_apartaestudio_250_mensuales.jpg",
+          "contentUrl": "https://www.apartamentodealquiler.shop/public/hr/alquiler_apartaestudio_250_mensuales.jpg",
           "caption": "Apartaestudio en alquiler a B/.250 mensuales",
           "creditText": "ch30",
           "creator": { "@id": "https://www.apartamentodealquiler.shop/#owner" },
@@ -152,8 +152,8 @@
         {
           "@type": "ImageObject",
           "@id": "https://www.apartamentodealquiler.shop/#img3",
-          "url": "https://www.apartamentodealquiler.shop/public/img/hr/banner_apartamento_en_alquiler_250.jpg",
-          "contentUrl": "https://www.apartamentodealquiler.shop/public/img/hr/banner_apartamento_en_alquiler_250.jpg",
+          "url": "https://www.apartamentodealquiler.shop/public/hr/banner_apartamento_en_alquiler_250.jpg",
+          "contentUrl": "https://www.apartamentodealquiler.shop/public/hr/banner_apartamento_en_alquiler_250.jpg",
           "caption": "Apartaestudio económico en alquiler en Panamá",
           "creditText": "ch30",
           "creator": { "@id": "https://www.apartamentodealquiler.shop/#owner" },
@@ -237,13 +237,16 @@
 
     <link rel="stylesheet" type="text/css" href="public/css/main.css" />
 
-    <link
+    <!-- <link
       rel="preload"
       href="/public/img/alquiler_apartaestudio_economico_en_panama.jpg"
       as="image"
       type="image/jpeg"
       fetchpriority="high"
-    />
+    /> -->
+
+    <link rel="preload" as="image" href="/public/img/alquiler_apartaestudio_economico_en_panama.jpg" media="(min-width: 900px)">
+    <link rel="preload" as="image" href="/public/redim/alquiler_apartaestudio_economico_en_panama.jpg" media="(max-width: 899px)">
 
     <script
       type="text/javascript"
@@ -340,7 +343,7 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="manifest" href="/site.webmanifest" />
 
-<!--     <meta
+    <!-- <meta
       property="og:video"
       content="https://www.youtube.com/embed/T14bgExyr6Q"
     /> -->
@@ -387,7 +390,13 @@
       </div>
     </div>
     <div class="hero-image">
-      <img src="public/img/alquiler_apartaestudio_economico_en_panama.jpg" alt="Apartaestudio en alquiler en San Miguelito, Panamá" loading="eager">
+      <picture>
+        <source media="(min-width: 900px)" srcset="public/img/alquiler_apartaestudio_economico_en_panama.jpg">
+        <img src="public/redim/alquiler_apartaestudio_economico_en_panama.jpg"
+             alt="Apartaestudio en alquiler en San Miguelito, Panamá"
+             fetchpriority="high">
+      </picture>
+      <!-- <img src="public/redim/alquiler_apartaestudio_economico_en_panama.jpg" alt="Apartaestudio en alquiler en San Miguelito, Panamá" loading="eager"> -->
       <div class="hero-badge">
         <span class="hero-badge-label">Ubicación</span>
         <span class="hero-badge-value">Villas de San José</span>
@@ -435,10 +444,10 @@
     <p class="section-lead">Un espacio cómodo y bien distribuido para vivir en San Miguelito con todo lo necesario.</p>
     <div class="gallery-grid">
       <div class="g-main">
-        <img src="public/img/alquiler_apartaestudio_250_mensuales.jpg" alt="Interior del apartaestudio en San Miguelito" loading="lazy">
+        <img src="public/redim/alquiler_apartaestudio_250_mensuales.jpg" alt="Interior del apartaestudio en San Miguelito" loading="lazy">
       </div>
       <div class="g-sm">
-        <img src="public/img/hr/banner_apartamento_en_alquiler_250.jpg" alt="Habitación del apartaestudio" loading="lazy">
+        <img src="public/redim/banner_apartamento_en_alquiler_250.jpg" alt="Habitación del apartaestudio" loading="lazy">
       </div>
       <div class="g-sm">
         <img src="public/img/apartamento_en_alquiler_bano.avif" alt="Baño privado del apartaestudio" loading="lazy">
@@ -451,7 +460,7 @@
       </div>
     </div>
     <div class="gallery-more">
-      <a href="pages/video.html" class="btn-secondary">Ver recorrido completo con video →</a>
+      <a href="pages/video.html" class="btn-secondary" title="Ir a video">Ver recorrido completo con video →</a>
     </div>
   </div>
 
@@ -551,18 +560,21 @@
           <li><span class="nearby-dot"></span>Universidades e institutos a poca distancia</li>
         </ul>
         <br>
-        <a href="https://maps.app.goo.gl/UdYQifTvUvig7oxQ7" class="btn-secondary" target="_blank" rel="noopener">
+        <a href="https://maps.app.goo.gl/UdYQifTvUvig7oxQ7" class="btn-secondary" target="_blank" rel="noopener" title="Ir a Googlemaps">
           Ver en Google Maps →
         </a>
       </div>
       <div class="location-map-wrap">
-        <iframe
+        <a href="https://maps.app.goo.gl/UdYQifTvUvig7oxQ7"  target="_blank" rel="noopener" title="Ir a Googlemaps">
+          <img src="public/img/ubicacion_de_apartaestudio_googlemaps.png" alt="Ubicación de Apartaestudio en alquiler - Google Maps">
+        </a>
+        <!-- <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.4!2d-79.50459!3d9.05106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMDMnMDMuOCJOIDc5wrAzMCcxNi41Ilc!5e0!3m2!1ses!2spa!4v1"
           allowfullscreen=""
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           title="Ubicación del apartaestudio en Villas de San José, San Miguelito">
-        </iframe>
+        </iframe> -->
       </div>
     </div>
   </section>
